@@ -1,44 +1,36 @@
-# PropellerAds MCP Connector (Advertiser)
+# PropellerAds MCP Connector
 
-A local [MCP](https://modelcontextprotocol.io) connector for managing PropellerAds
-advertising campaigns (onclick, push, interactive ads, Telegram Ads, Paid Social
-Traffic) via the public SSP API v5, directly from your AI assistant (Claude Desktop,
-etc.).
+This repository contains the configuration file for the PropellerAds MCP Connector, which lets you manage your PropellerAds advertising campaigns through a third-party AI assistant application of your choice (e.g. Claude, Cursor).
 
-It ships as a `.mcpb` bundle: a thin stdio server that runs locally on your machine.
-Your API token is stored in the host config and is only sent to the SSP API — the
-model never sees it and it never leaves your device.
+## What it does
+
+Once connected, your AI assistant can, upon your instructions:
+
+- generate campaign drafts, create and configure campaigns
+- set bids and the cost of actions (CPA), define budgets
+- duplicate, launch, pause, stop, and archive campaigns
+- retrieve reporting and statistics
+
+Actions performed through the Connector take immediate effect on your live account, may spend your real advertising budget, and may be irreversible.
 
 ## Requirements
 
-- An MCP-compatible host with `.mcpb` support (e.g. Claude Desktop).
-- A PropellerAds SSP advertiser account.
-- Accepted API terms and an SSP API token from the **Profile → API** page.
+- A PropellerAds account;
+- PropellerAds API token;
+- An MCP-compatible AI client (e.g. Claude Desktop, Cursor).
 
-## Installation
+## Setup
 
-1. Download `mcp-ssp-adv.mcpb` — via the **Try MCP Connector** button in the
-   assistant chat, on the **Profile → API** page, or from the
-   [`mcpb` folder](./mcpb) of this repository.
-2. In Claude Desktop: **Settings → Extensions** (or **Connectors**).
-3. Drag the `.mcpb` file into the window, or click **Install from file** and select it.
-4. During setup, fill in:
-   - **I agree to the PropellerAds advertiser terms** — required.
-   - **SSP API token** — your token from the Profile → API page.
-   - **SSP API base URL** — optional, defaults to
-     `https://ssp-api.propellerads.com/v5`, change only if instructed.
-5. Restart/reload the host so the connector picks up the config.
+1. Download the configuration file from this repository and add it to your AI client.
+2. Generate a PropellerAds API token from your account settings after confirming your consent to PropellerAds API & MCP Connector Legal Notice and add it to your local configuration. Generating a token requires you to accept the applicable PropellerAds terms.
 
-No extra setup is required — no Docker, no Node, no build step.
+The configuration file itself does not contain your API token – it is added locally by you. Without a token, the Connector has no access to any account.
 
-## Important: real budget
+## Technical reference
 
-Some tools create and modify campaigns and rates (`create_*`, `update_*`, `set_*`,
-`manage_*`, `add_*`) — they are marked destructive, and the host will ask for
-confirmation before every call. Review campaign parameters before confirming, and
-don't approve bulk campaign creation without checking each one.
+The Connector ships as a `.mcpb` bundle: a thin local stdio MCP server over the public SSP API v5. It runs entirely on your machine; the model itself never sees your API token.
 
-## Available tools
+### Available tools
 
 Read-only:
 
@@ -62,11 +54,26 @@ Modify data / spend budget:
 `set_campaign_sub_zone_other`, `add_campaign_creatives`, `update_creative`,
 `manage_creatives_status`
 
-Your MCP host displays the exact parameter schema for each tool at call time.
+Your AI client displays the exact parameter schema for each tool at call time.
 
-## Configuration
+### Installing in Claude Desktop
 
-| Variable         | Source (user config) | Description |
-|------------------|-----------------------|--------------|
-| `SSP_API_TOKEN`  | `api_token`           | Bearer token for the SSP API. Required. |
-| `SSP_API_BASE`   | `api_base`            | API base URL. Defaults to `https://ssp-api.propellerads.com/v5`. |
+1. Download `propellerads-adv-mcp.mcpb` from the [`mcpb` folder](./mcpb) of this repository.
+2. Open **Settings → Extensions** (or **Connectors**).
+3. Drag the `.mcpb` file into the window, or click **Install from file** and select it.
+4. Fill in the requested configuration (terms acceptance, API token, optional API base URL) and restart/reload the host.
+
+### Configuration variables
+
+| Variable        | Source (user config) | Description |
+|-----------------|-----------------------|--------------|
+| `SSP_API_TOKEN` | `api_token`           | Bearer token for the SSP API. Required. |
+| `SSP_API_BASE`  | `api_base`            | API base URL. Defaults to `https://ssp-api.propellerads.com/v5`. |
+
+## Legal notice
+
+Your AI assistant is a third-party product operated by its own provider and acts as your "Connected AI Agent." PropellerAds does not control your AI assistant and is not responsible for how it interprets your instructions. Account and campaign data retrieved through the Connector will be processed by your AI assistant and its provider under their own terms and privacy policies.
+
+All actions performed through the Connector using your API token – including those taken by your AI assistant – are deemed authorised by you. You bear sole and full responsibility for any and all use of your account performed through the Connector, including any actions taken, instructions given, and their consequences. You are responsible for keeping your PropellerAds API token secure and may revoke it at any time in your account settings.
+
+Use of the Connector and Connected AI Agents is governed by the Advertisers Agreement (including Section 21), the AI Policy, and any applicable Quality Guidelines of PropellerAds. By using this Connector, you confirm that you have reviewed and agree with these terms.
